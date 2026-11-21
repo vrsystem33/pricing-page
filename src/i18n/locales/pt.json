@@ -1,0 +1,170 @@
+{
+  "nav": {
+    "features": "Recursos",
+    "pricing": "Preços",
+    "about": "Sobre",
+    "getStarted": "Começar"
+  },
+  "hero": {
+    "badge": "Confiável por 500+ empresas",
+    "title": "Simplifique Seu Negócio com",
+    "titleHighlight": "ERP Inteligente",
+    "subtitle": "A solução empresarial completa que transforma como você gerencia operações, finanças e crescimento. Construído para negócios modernos.",
+    "cta": "Teste Grátis",
+    "ctaSecondary": "Ver Demo",
+    "stats": {
+      "companies": "500+",
+      "companiesLabel": "Empresas",
+      "efficiency": "40%",
+      "efficiencyLabel": "Mais Eficiência",
+      "support": "24/7",
+      "supportLabel": "Suporte"
+    }
+  },
+  "features": {
+    "badge": "Recursos Poderosos",
+    "title": "Tudo que Você Precisa para",
+    "titleHighlight": "Escalar Seu Negócio",
+    "subtitle": "Ferramentas completas projetadas para pequenas e médias empresas gerenciarem todos os aspectos de suas operações.",
+    "items": {
+      "inventory": {
+        "title": "Gestão de Estoque",
+        "description": "Rastreamento em tempo real, reposição automática e suporte multi-armazém."
+      },
+      "finance": {
+        "title": "Controle Financeiro",
+        "description": "Contabilidade completa, faturamento e gestão de fluxo de caixa em um só lugar."
+      },
+      "analytics": {
+        "title": "Analytics Inteligente",
+        "description": "Insights com IA e dashboards personalizáveis para decisões baseadas em dados."
+      },
+      "hr": {
+        "title": "RH & Folha",
+        "description": "Gestão de funcionários, controle de ponto e processamento automático de folha."
+      },
+      "crm": {
+        "title": "Integração CRM",
+        "description": "Ferramentas de relacionamento para nutrir leads e aumentar retenção."
+      },
+      "automation": {
+        "title": "Automação de Processos",
+        "description": "Automatize tarefas repetitivas e otimize processos de negócio."
+      }
+    }
+  },
+  "pricing": {
+    "badge": "Preços Simples",
+    "title": "Escolha o Plano",
+    "titleHighlight": "Perfeito para Você",
+    "subtitle": "Preços transparentes sem taxas ocultas. Comece grátis e escale conforme cresce.",
+    "monthly": "Mensal",
+    "yearly": "Anual",
+    "saveLabel": "Economize 20%",
+    "popular": "Mais Popular",
+    "perMonth": "/mês",
+    "plans": {
+      "basic": {
+        "name": "Basic",
+        "price": "149",
+        "priceYearly": "119",
+        "description": "Perfeito para pequenas equipes começando",
+        "features": [
+          "Até 5 usuários",
+          "Gestão básica de estoque",
+          "Relatórios financeiros",
+          "Suporte por email",
+          "1 GB de armazenamento"
+        ],
+        "cta": "Teste Grátis"
+      },
+      "plus": {
+        "name": "Plus",
+        "price": "299",
+        "priceYearly": "239",
+        "description": "Para negócios em crescimento com mais necessidades",
+        "features": [
+          "Até 25 usuários",
+          "Estoque avançado & analytics",
+          "Suporte multi-moeda",
+          "Suporte prioritário",
+          "10 GB de armazenamento",
+          "Acesso à API"
+        ],
+        "cta": "Teste Grátis"
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "599",
+        "priceYearly": "479",
+        "description": "Solução completa para empresas em escala",
+        "features": [
+          "Usuários ilimitados",
+          "Suite ERP completa",
+          "Integrações customizadas",
+          "Gerente de conta dedicado",
+          "Armazenamento ilimitado",
+          "Segurança avançada",
+          "Opções white-label"
+        ],
+        "cta": "Teste Grátis"
+      }
+    }
+  },
+  "whyChoose": {
+    "badge": "Por Que Nos Escolher",
+    "title": "Construído para",
+    "titleHighlight": "Resultados Reais",
+    "subtitle": "Junte-se a milhares de empresas que transformaram suas operações com nossa solução ERP.",
+    "items": {
+      "fast": {
+        "title": "Implementação Rápida",
+        "description": "Comece a usar em dias, não meses. Nosso assistente intuitivo guia você em cada etapa."
+      },
+      "secure": {
+        "title": "Segurança Empresarial",
+        "description": "Criptografia de nível bancário e conformidade com LGPD, SOC 2 e ISO 27001."
+      },
+      "scalable": {
+        "title": "Escalabilidade Infinita",
+        "description": "De 5 a 5.000 funcionários—nossa plataforma cresce perfeitamente com seu negócio."
+      },
+      "support": {
+        "title": "Suporte Especializado",
+        "description": "Equipe de suporte 24/7 com tempo médio de resposta inferior a 2 minutos."
+      }
+    }
+  },
+  "cta": {
+    "title": "Pronto para Transformar",
+    "titleHighlight": "Seu Negócio?",
+    "subtitle": "Junte-se a 500+ empresas que já usam nosso ERP para otimizar operações e acelerar crescimento.",
+    "button": "Comece Seu Teste Grátis",
+    "noCard": "Sem cartão de crédito"
+  },
+  "footer": {
+    "description": "A solução ERP moderna para negócios ambiciosos. Simplifique operações, acelere crescimento.",
+    "product": "Produto",
+    "company": "Empresa",
+    "resources": "Recursos",
+    "legal": "Legal",
+    "links": {
+      "features": "Recursos",
+      "pricing": "Preços",
+      "integrations": "Integrações",
+      "changelog": "Changelog",
+      "about": "Sobre Nós",
+      "careers": "Carreiras",
+      "contact": "Contato",
+      "partners": "Parceiros",
+      "docs": "Documentação",
+      "help": "Central de Ajuda",
+      "community": "Comunidade",
+      "blog": "Blog",
+      "privacy": "Política de Privacidade",
+      "terms": "Termos de Serviço",
+      "cookies": "Política de Cookies"
+    },
+    "copyright": "© 2024 VR System. Todos os direitos reservados."
+  }
+}

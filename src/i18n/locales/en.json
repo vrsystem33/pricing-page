@@ -1,0 +1,170 @@
+{
+  "nav": {
+    "features": "Features",
+    "pricing": "Pricing",
+    "about": "About",
+    "getStarted": "Get Started"
+  },
+  "hero": {
+    "badge": "Trusted by 500+ companies",
+    "title": "Streamline Your Business with",
+    "titleHighlight": "Smart ERP",
+    "subtitle": "The all-in-one enterprise solution that transforms how you manage operations, finances, and growth. Built for modern businesses.",
+    "cta": "Start Free Trial",
+    "ctaSecondary": "Watch Demo",
+    "stats": {
+      "companies": "500+",
+      "companiesLabel": "Companies",
+      "efficiency": "40%",
+      "efficiencyLabel": "Efficiency Gain",
+      "support": "24/7",
+      "supportLabel": "Support"
+    }
+  },
+  "features": {
+    "badge": "Powerful Features",
+    "title": "Everything You Need to",
+    "titleHighlight": "Scale Your Business",
+    "subtitle": "Comprehensive tools designed for small and medium businesses to manage every aspect of their operations.",
+    "items": {
+      "inventory": {
+        "title": "Inventory Management",
+        "description": "Real-time stock tracking, automated reordering, and multi-warehouse support."
+      },
+      "finance": {
+        "title": "Financial Control",
+        "description": "Complete accounting, invoicing, and cash flow management in one place."
+      },
+      "analytics": {
+        "title": "Smart Analytics",
+        "description": "AI-powered insights and customizable dashboards for data-driven decisions."
+      },
+      "hr": {
+        "title": "HR & Payroll",
+        "description": "Employee management, attendance tracking, and automated payroll processing."
+      },
+      "crm": {
+        "title": "CRM Integration",
+        "description": "Customer relationship tools to nurture leads and boost retention."
+      },
+      "automation": {
+        "title": "Workflow Automation",
+        "description": "Automate repetitive tasks and streamline business processes."
+      }
+    }
+  },
+  "pricing": {
+    "badge": "Simple Pricing",
+    "title": "Choose the Perfect",
+    "titleHighlight": "Plan for You",
+    "subtitle": "Transparent pricing with no hidden fees. Start free and scale as you grow.",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "saveLabel": "Save 20%",
+    "popular": "Most Popular",
+    "perMonth": "/month",
+    "plans": {
+      "basic": {
+        "name": "Basic",
+        "price": "49",
+        "priceYearly": "39",
+        "description": "Perfect for small teams getting started",
+        "features": [
+          "Up to 5 users",
+          "Basic inventory management",
+          "Financial reports",
+          "Email support",
+          "1 GB storage"
+        ],
+        "cta": "Start Free Trial"
+      },
+      "plus": {
+        "name": "Plus",
+        "price": "99",
+        "priceYearly": "79",
+        "description": "For growing businesses with more needs",
+        "features": [
+          "Up to 25 users",
+          "Advanced inventory & analytics",
+          "Multi-currency support",
+          "Priority support",
+          "10 GB storage",
+          "API access"
+        ],
+        "cta": "Start Free Trial"
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "199",
+        "priceYearly": "159",
+        "description": "Complete solution for scaling companies",
+        "features": [
+          "Unlimited users",
+          "Full ERP suite",
+          "Custom integrations",
+          "Dedicated account manager",
+          "Unlimited storage",
+          "Advanced security",
+          "White-label options"
+        ],
+        "cta": "Start Free Trial"
+      }
+    }
+  },
+  "whyChoose": {
+    "badge": "Why Choose Us",
+    "title": "Built for",
+    "titleHighlight": "Real Results",
+    "subtitle": "Join thousands of businesses that have transformed their operations with our ERP solution.",
+    "items": {
+      "fast": {
+        "title": "Fast Implementation",
+        "description": "Get up and running in days, not months. Our intuitive setup wizard guides you through every step."
+      },
+      "secure": {
+        "title": "Enterprise Security",
+        "description": "Bank-level encryption and compliance with GDPR, SOC 2, and ISO 27001 standards."
+      },
+      "scalable": {
+        "title": "Infinitely Scalable",
+        "description": "From 5 to 5,000 employees—our platform grows seamlessly with your business."
+      },
+      "support": {
+        "title": "Expert Support",
+        "description": "24/7 dedicated support team with average response time under 2 minutes."
+      }
+    }
+  },
+  "cta": {
+    "title": "Ready to Transform",
+    "titleHighlight": "Your Business?",
+    "subtitle": "Join 500+ companies already using our ERP to streamline operations and accelerate growth.",
+    "button": "Start Your Free Trial",
+    "noCard": "No credit card required"
+  },
+  "footer": {
+    "description": "The modern ERP solution for ambitious businesses. Simplify operations, accelerate growth.",
+    "product": "Product",
+    "company": "Company",
+    "resources": "Resources",
+    "legal": "Legal",
+    "links": {
+      "features": "Features",
+      "pricing": "Pricing",
+      "integrations": "Integrations",
+      "changelog": "Changelog",
+      "about": "About Us",
+      "careers": "Careers",
+      "contact": "Contact",
+      "partners": "Partners",
+      "docs": "Documentation",
+      "help": "Help Center",
+      "community": "Community",
+      "blog": "Blog",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "cookies": "Cookie Policy"
+    },
+    "copyright": "© 2024 VR System. All rights reserved."
+  }
+}
