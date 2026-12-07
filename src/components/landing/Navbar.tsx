@@ -14,6 +14,10 @@ export default function Navbar() {
     i18n.changeLanguage(i18n.language === 'en' ? 'pt' : 'en');
   };
 
+  const scrollToPricing = () => {
+    document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   const navItems = [
     { label: t('nav.features'), href: '#features' },
     { label: t('nav.pricing'), href: '#pricing' },
@@ -73,7 +77,7 @@ export default function Navbar() {
                 <Moon className="w-5 h-5 text-muted-foreground" />
               )}
             </button>
-            <Button variant="nav" size="sm">
+            <Button variant="nav" size="sm" onClick={scrollToPricing}>
               {t('nav.getStarted')}
             </Button>
           </div>
@@ -128,7 +132,7 @@ export default function Navbar() {
                     <Moon className="w-5 h-5 text-muted-foreground" />
                   )}
                 </button>
-                <Button variant="nav" size="sm" className="ml-auto">
+                <Button variant="nav" size="sm" className="ml-auto" onClick={() => { setIsOpen(false); scrollToPricing(); }}>
                   {t('nav.getStarted')}
                 </Button>
               </div>

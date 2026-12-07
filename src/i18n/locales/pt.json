@@ -60,55 +60,42 @@
     "subtitle": "Preços transparentes sem taxas ocultas. Comece grátis e escale conforme cresce.",
     "monthly": "Mensal",
     "yearly": "Anual",
-    "saveLabel": "Economize 20%",
+    "saveLabel": "Economize {{percent}}%",
     "popular": "Mais Popular",
     "perMonth": "/mês",
     "plans": {
       "basic": {
         "name": "Basic",
-        "price": "149",
-        "priceYearly": "119",
         "description": "Perfeito para pequenas equipes começando",
-        "features": [
-          "Até 5 usuários",
-          "Gestão básica de estoque",
-          "Relatórios financeiros",
-          "Suporte por email",
-          "1 GB de armazenamento"
-        ],
         "cta": "Teste Grátis"
       },
       "plus": {
         "name": "Plus",
-        "price": "299",
-        "priceYearly": "239",
         "description": "Para negócios em crescimento com mais necessidades",
-        "features": [
-          "Até 25 usuários",
-          "Estoque avançado & analytics",
-          "Suporte multi-moeda",
-          "Suporte prioritário",
-          "10 GB de armazenamento",
-          "Acesso à API"
-        ],
         "cta": "Teste Grátis"
       },
-      "pro": {
-        "name": "Pro",
-        "price": "599",
-        "priceYearly": "479",
+      "premium": {
+        "name": "Premium",
         "description": "Solução completa para empresas em escala",
-        "features": [
-          "Usuários ilimitados",
-          "Suite ERP completa",
-          "Integrações customizadas",
-          "Gerente de conta dedicado",
-          "Armazenamento ilimitado",
-          "Segurança avançada",
-          "Opções white-label"
-        ],
         "cta": "Teste Grátis"
       }
+    },
+    "loadError": "Não foi possível carregar os planos agora.",
+    "retry": "Tentar novamente",
+    "billedYearly": "Cobrado {{total}} por ano",
+    "limit": {
+      "users": "Até {{n}} usuários",
+      "usersUnlimited": "Usuários ilimitados",
+      "products": "Até {{n}} produtos",
+      "productsUnlimited": "Produtos ilimitados",
+      "sales": "Até {{n}} vendas",
+      "salesUnlimited": "Vendas ilimitadas"
+    },
+    "feat": {
+      "pdv": "Ponto de venda (PDV)",
+      "delivery": "Gestão de delivery",
+      "invoice": "Notas fiscais",
+      "fiscal_monitor": "Monitor fiscal"
     }
   },
   "whyChoose": {
@@ -166,5 +153,86 @@
       "cookies": "Política de Cookies"
     },
     "copyright": "© 2024 VR System. Todos os direitos reservados."
+  },
+  "checkout": {
+    "title": "Conclua sua assinatura",
+    "description": "Revise seu plano, aplique um cupom e finalize em um minuto.",
+    "close": "Fechar",
+    "planLabel": "Plano",
+    "billing": "Cobrança",
+    "trial": "{{days}} dias de teste grátis incluídos",
+    "summary": "Resumo do pedido",
+    "subtotal": "Subtotal",
+    "discount": "Desconto",
+    "total": "Total",
+    "perPeriodMonthly": "por mês",
+    "perPeriodYearly": "por ano",
+    "couponLabel": "Tem um cupom?",
+    "couponPlaceholder": "Digite o código do cupom",
+    "couponApply": "Aplicar",
+    "couponRemove": "Remover",
+    "couponApplied": "Cupom aplicado",
+    "couponReasons": {
+      "not_found": "Cupom não encontrado.",
+      "inactive": "Este cupom não está ativo.",
+      "expired": "Este cupom expirou.",
+      "exhausted": "Este cupom atingiu o limite de usos.",
+      "invalid_scope": "Este cupom não pode ser usado neste plano.",
+      "unknown": "Cupom inválido."
+    },
+    "guest": {
+      "companyName": "Nome da empresa",
+      "ownerName": "Seu nome",
+      "email": "E-mail",
+      "password": "Senha",
+      "passwordConfirmation": "Confirmar senha",
+      "segment": "Segmento do negócio",
+      "segmentPlaceholder": "Selecione seu segmento",
+      "segments": {
+        "food_service": "Alimentação",
+        "retail_hardware_beverage": "Varejo de ferragens e bebidas",
+        "phone_store_repair": "Loja e assistência de celulares",
+        "general_retail": "Varejo em geral"
+      },
+      "submit": "Criar conta e assinar",
+      "haveAccount": "Já tem uma conta? Entrar"
+    },
+    "signin": {
+      "login": "E-mail ou usuário",
+      "password": "Senha",
+      "submit": "Entrar",
+      "noAccount": "Novo por aqui? Criar conta"
+    },
+    "account": {
+      "signedIn": "Você está conectado",
+      "currentPlan": "Plano atual",
+      "status": "Status",
+      "noSubscription": "Nenhuma assinatura encontrada.",
+      "confirm": "Confirmar assinatura",
+      "switchAccount": "Usar outra conta"
+    },
+    "progress": {
+      "register": "Criando sua conta…",
+      "login": "Entrando…",
+      "checkout": "Ativando seu plano…"
+    },
+    "success": {
+      "title": "Assinatura ativada!",
+      "message": "Seu plano {{plan}} está pronto. Abra o painel para começar a usar o VR System.",
+      "dashboard": "Abrir painel",
+      "done": "Fechar"
+    },
+    "errors": {
+      "generic": "Algo deu errado. Tente novamente.",
+      "network": "Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.",
+      "throttled": "Muitas tentativas. Aguarde um minuto e tente novamente.",
+      "forbidden": "Apenas administradores da conta podem alterar o plano.",
+      "sessionExpired": "Sua sessão expirou. Entre novamente.",
+      "required": "Campo obrigatório",
+      "email": "Informe um e-mail válido",
+      "passwordMin": "Mínimo de 6 caracteres",
+      "passwordMatch": "As senhas não coincidem",
+      "min2": "Mínimo de 2 caracteres"
+    }
   }
 }

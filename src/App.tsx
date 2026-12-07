@@ -4,6 +4,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "@/hooks/useTheme";
+import { CheckoutProvider } from "@/components/checkout/CheckoutContext";
+import CheckoutDrawer from "@/components/checkout/CheckoutDrawer";
 import "@/i18n";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
@@ -16,6 +18,8 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
+        <CheckoutProvider>
+        <CheckoutDrawer />
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
@@ -23,6 +27,7 @@ const App = () => (
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
+        </CheckoutProvider>
       </TooltipProvider>
     </ThemeProvider>
   </QueryClientProvider>

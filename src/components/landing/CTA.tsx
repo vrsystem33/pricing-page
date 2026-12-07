@@ -62,7 +62,12 @@ export default function CTA() {
             transition={{ duration: 0.5, delay: 0.4 }}
             className="flex flex-col items-center gap-4"
           >
-            <Button variant="hero" size="xl" className="group">
+            <Button
+              variant="hero"
+              size="xl"
+              className="group"
+              onClick={() => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })}
+            >
               {t('cta.button')}
               <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
             </Button>

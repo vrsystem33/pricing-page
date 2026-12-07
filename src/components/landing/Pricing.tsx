@@ -3,13 +3,21 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Check, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useCheckoutContext } from '@/components/checkout/CheckoutContext';
+import { usePlans } from '@/hooks/usePlans';
+import { formatPriceParts } from '@/lib/format';
+import { buildFeatureList } from '@/lib/planFeatures';
 import { cn } from '@/lib/utils';
 
 export default function Pricing() {
   const { t } = useTranslation();
   const [isYearly, setIsYearly] = useState(false);
+  const { openCheckout } = useCheckoutContext();
+  const { data, isPending, isError, refetch } = usePlans();
 
-  const plans = ['basic', 'plus', 'pro'] as const;
+  const plans = data?.plans ?? [];
+  const hasYearly = plans.some((p) => p.prices.yearly);
 
   return (
     <section id="pricing" className="py-24 relative overflow-hidden">
@@ -37,112 +45,141 @@ export default function Pricing() {
           </p>
 
           {/* Billing Toggle */}
-          <div className="inline-flex items-center gap-3 p-1.5 rounded-full bg-secondary">
-            <button
-              onClick={() => setIsYearly(false)}
-              className={cn(
-                'px-4 py-2 rounded-full text-sm font-medium transition-all',
-                !isYearly
-                  ? 'bg-background text-foreground shadow-md'
-                  : 'text-muted-foreground hover:text-foreground'
-              )}
-            >
-              {t('pricing.monthly')}
-            </button>
-            <button
-              onClick={() => setIsYearly(true)}
-              className={cn(
-                'px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2',
-                isYearly
-                  ? 'bg-background text-foreground shadow-md'
-                  : 'text-muted-foreground hover:text-foreground'
-              )}
-            >
-              {t('pricing.yearly')}
-              <span className="px-2 py-0.5 rounded-full bg-accent/20 text-accent text-xs">
-                {t('pricing.saveLabel')}
-              </span>
-            </button>
-          </div>
-        </motion.div>
-
-        {/* Pricing Cards */}
-        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          {plans.map((plan, index) => {
-            const isPro = plan === 'pro';
-            const features = t(`pricing.plans.${plan}.features`, { returnObjects: true }) as string[];
-            const price = isYearly
-              ? t(`pricing.plans.${plan}.priceYearly`)
-              : t(`pricing.plans.${plan}.price`);
-
-            return (
-              <motion.div
-                key={plan}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+          {hasYearly && (
+            <div className="inline-flex items-center gap-3 p-1.5 rounded-full bg-secondary">
+              <button
+                onClick={() => setIsYearly(false)}
                 className={cn(
-                  'relative p-6 rounded-2xl transition-all duration-300 hover-lift',
-                  isPro
-                    ? 'glass-card border-2 border-accent shadow-accent-glow scale-105 md:scale-110 z-10'
-                    : 'glass-card'
+                  'px-4 py-2 rounded-full text-sm font-medium transition-all',
+                  !isYearly
+                    ? 'bg-background text-foreground shadow-md'
+                    : 'text-muted-foreground hover:text-foreground'
                 )}
               >
-                {/* Popular Badge */}
-                {isPro && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                    <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent text-accent-foreground text-xs font-semibold">
-                      <Star className="w-3 h-3 fill-current" />
-                      {t('pricing.popular')}
+                {t('pricing.monthly')}
+              </button>
+              <button
+                onClick={() => setIsYearly(true)}
+                className={cn(
+                  'px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2',
+                  isYearly
+                    ? 'bg-background text-foreground shadow-md'
+                    : 'text-muted-foreground hover:text-foreground'
+                )}
+              >
+                {t('pricing.yearly')}
+                {(data?.maxYearlyDiscount ?? 0) > 0 && (
+                  <span className="px-2 py-0.5 rounded-full bg-accent/20 text-accent text-xs">
+                    {t('pricing.saveLabel', { percent: data?.maxYearlyDiscount })}
+                  </span>
+                )}
+              </button>
+            </div>
+          )}
+        </motion.div>
+
+        {/* Loading / error states */}
+        {isPending && (
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto" aria-busy="true">
+            {[0, 1, 2].map((i) => (
+              <Skeleton key={i} className="h-[520px] rounded-2xl" />
+            ))}
+          </div>
+        )}
+
+        {isError && (
+          <div className="text-center max-w-md mx-auto glass-card rounded-2xl p-6">
+            <p className="text-muted-foreground mb-4">{t('pricing.loadError')}</p>
+            <Button variant="outline" size="lg" onClick={() => refetch()}>
+              {t('pricing.retry')}
+            </Button>
+          </div>
+        )}
+
+        {/* Pricing Cards */}
+        {data && (
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {plans.map((plan, index) => {
+              const isPro = plan.recommended;
+              const features = buildFeatureList(plan, t, data.locale);
+              const interval = isYearly && plan.prices.yearly ? 'yearly' : 'monthly';
+              const price = plan.prices[interval] ?? plan.prices.yearly;
+              const { symbol, amount } = formatPriceParts(
+                price?.monthly ?? 0,
+                data.currency,
+                data.locale
+              );
+
+              return (
+                <motion.div
+                  key={plan.slug}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  className={cn(
+                    'relative p-6 rounded-2xl transition-all duration-300 hover-lift',
+                    isPro
+                      ? 'glass-card border-2 border-accent shadow-accent-glow scale-105 md:scale-110 z-10'
+                      : 'glass-card'
+                  )}
+                >
+                  {/* Popular Badge */}
+                  {isPro && (
+                    <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                      <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent text-accent-foreground text-xs font-semibold">
+                        <Star className="w-3 h-3 fill-current" />
+                        {t('pricing.popular')}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Plan Header */}
+                  <div className="text-center mb-6 pt-2">
+                    <h3 className="text-xl font-display font-bold text-foreground mb-2">
+                      {plan.name}
+                    </h3>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      {t(`pricing.plans.${plan.slug}.description`, { defaultValue: '' })}
+                    </p>
+                    <div className="flex items-baseline justify-center gap-1">
+                      <span className="text-sm text-muted-foreground">{symbol}</span>
+                      <span className="text-4xl font-display font-bold text-foreground">
+                        {amount}
+                      </span>
+                      <span className="text-muted-foreground">{t('pricing.perMonth')}</span>
                     </div>
                   </div>
-                )}
 
-                {/* Plan Header */}
-                <div className="text-center mb-6 pt-2">
-                  <h3 className="text-xl font-display font-bold text-foreground mb-2">
-                    {t(`pricing.plans.${plan}.name`)}
-                  </h3>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    {t(`pricing.plans.${plan}.description`)}
-                  </p>
-                  <div className="flex items-baseline justify-center gap-1">
-                    <span className="text-sm text-muted-foreground">$</span>
-                    <span className="text-4xl font-display font-bold text-foreground">
-                      {price}
-                    </span>
-                    <span className="text-muted-foreground">{t('pricing.perMonth')}</span>
-                  </div>
-                </div>
+                  {/* Features */}
+                  <ul className="space-y-3 mb-8">
+                    {features.map((feature, i) => (
+                      <li key={i} className="flex items-start gap-3">
+                        <div className={cn(
+                          'w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5',
+                          isPro ? 'bg-accent/20 text-accent' : 'bg-primary/20 text-primary'
+                        )}>
+                          <Check className="w-3 h-3" />
+                        </div>
+                        <span className="text-sm text-muted-foreground">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-                {/* Features */}
-                <ul className="space-y-3 mb-8">
-                  {features.map((feature, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <div className={cn(
-                        'w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5',
-                        isPro ? 'bg-accent/20 text-accent' : 'bg-primary/20 text-primary'
-                      )}>
-                        <Check className="w-3 h-3" />
-                      </div>
-                      <span className="text-sm text-muted-foreground">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* CTA */}
-                <Button
-                  variant={isPro ? 'hero' : 'outline'}
-                  size="lg"
-                  className="w-full"
-                >
-                  {t(`pricing.plans.${plan}.cta`)}
-                </Button>
-              </motion.div>
-            );
-          })}
-        </div>
+                  {/* CTA */}
+                  <Button
+                    variant={isPro ? 'hero' : 'outline'}
+                    size="lg"
+                    className="w-full"
+                    onClick={() => openCheckout({ slug: plan.slug, interval })}
+                  >
+                    {t(`pricing.plans.${plan.slug}.cta`, { defaultValue: t('nav.getStarted') })}
+                  </Button>
+                </motion.div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

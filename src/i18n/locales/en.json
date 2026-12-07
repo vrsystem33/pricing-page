@@ -60,55 +60,42 @@
     "subtitle": "Transparent pricing with no hidden fees. Start free and scale as you grow.",
     "monthly": "Monthly",
     "yearly": "Yearly",
-    "saveLabel": "Save 20%",
+    "saveLabel": "Save {{percent}}%",
     "popular": "Most Popular",
     "perMonth": "/month",
     "plans": {
       "basic": {
         "name": "Basic",
-        "price": "49",
-        "priceYearly": "39",
         "description": "Perfect for small teams getting started",
-        "features": [
-          "Up to 5 users",
-          "Basic inventory management",
-          "Financial reports",
-          "Email support",
-          "1 GB storage"
-        ],
         "cta": "Start Free Trial"
       },
       "plus": {
         "name": "Plus",
-        "price": "99",
-        "priceYearly": "79",
         "description": "For growing businesses with more needs",
-        "features": [
-          "Up to 25 users",
-          "Advanced inventory & analytics",
-          "Multi-currency support",
-          "Priority support",
-          "10 GB storage",
-          "API access"
-        ],
         "cta": "Start Free Trial"
       },
-      "pro": {
-        "name": "Pro",
-        "price": "199",
-        "priceYearly": "159",
+      "premium": {
+        "name": "Premium",
         "description": "Complete solution for scaling companies",
-        "features": [
-          "Unlimited users",
-          "Full ERP suite",
-          "Custom integrations",
-          "Dedicated account manager",
-          "Unlimited storage",
-          "Advanced security",
-          "White-label options"
-        ],
         "cta": "Start Free Trial"
       }
+    },
+    "loadError": "We couldn't load the plans right now.",
+    "retry": "Try again",
+    "billedYearly": "Billed {{total}} per year",
+    "limit": {
+      "users": "Up to {{n}} users",
+      "usersUnlimited": "Unlimited users",
+      "products": "Up to {{n}} products",
+      "productsUnlimited": "Unlimited products",
+      "sales": "Up to {{n}} sales",
+      "salesUnlimited": "Unlimited sales"
+    },
+    "feat": {
+      "pdv": "Point of sale (PDV)",
+      "delivery": "Delivery management",
+      "invoice": "Fiscal invoices",
+      "fiscal_monitor": "Fiscal monitor"
     }
   },
   "whyChoose": {
@@ -166,5 +153,86 @@
       "cookies": "Cookie Policy"
     },
     "copyright": "© 2024 VR System. All rights reserved."
+  },
+  "checkout": {
+    "title": "Complete your subscription",
+    "description": "Review your plan, apply a coupon and finish in a minute.",
+    "close": "Close",
+    "planLabel": "Plan",
+    "billing": "Billing",
+    "trial": "{{days}}-day free trial included",
+    "summary": "Order summary",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "total": "Total",
+    "perPeriodMonthly": "per month",
+    "perPeriodYearly": "per year",
+    "couponLabel": "Have a coupon?",
+    "couponPlaceholder": "Enter coupon code",
+    "couponApply": "Apply",
+    "couponRemove": "Remove",
+    "couponApplied": "Coupon applied",
+    "couponReasons": {
+      "not_found": "Coupon not found.",
+      "inactive": "This coupon is not active.",
+      "expired": "This coupon has expired.",
+      "exhausted": "This coupon has reached its usage limit.",
+      "invalid_scope": "This coupon cannot be used for this plan.",
+      "unknown": "Invalid coupon."
+    },
+    "guest": {
+      "companyName": "Company name",
+      "ownerName": "Your name",
+      "email": "Email",
+      "password": "Password",
+      "passwordConfirmation": "Confirm password",
+      "segment": "Business segment",
+      "segmentPlaceholder": "Select your segment",
+      "segments": {
+        "food_service": "Food service",
+        "retail_hardware_beverage": "Hardware & beverage retail",
+        "phone_store_repair": "Phone store & repair",
+        "general_retail": "General retail"
+      },
+      "submit": "Create account & subscribe",
+      "haveAccount": "Already have an account? Sign in"
+    },
+    "signin": {
+      "login": "Email or username",
+      "password": "Password",
+      "submit": "Sign in",
+      "noAccount": "New here? Create an account"
+    },
+    "account": {
+      "signedIn": "You're signed in",
+      "currentPlan": "Current plan",
+      "status": "Status",
+      "noSubscription": "No active subscription found.",
+      "confirm": "Confirm subscription",
+      "switchAccount": "Use another account"
+    },
+    "progress": {
+      "register": "Creating your account…",
+      "login": "Signing you in…",
+      "checkout": "Activating your plan…"
+    },
+    "success": {
+      "title": "Subscription activated!",
+      "message": "Your {{plan}} plan is ready. Open the dashboard to start using VR System.",
+      "dashboard": "Open dashboard",
+      "done": "Close"
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "network": "We couldn't reach the server. Check your connection and try again.",
+      "throttled": "Too many attempts. Please wait a minute and try again.",
+      "forbidden": "Only account administrators can change the plan.",
+      "sessionExpired": "Your session expired. Please sign in again.",
+      "required": "Required field",
+      "email": "Enter a valid email",
+      "passwordMin": "At least 6 characters",
+      "passwordMatch": "Passwords do not match",
+      "min2": "At least 2 characters"
+    }
   }
 }
