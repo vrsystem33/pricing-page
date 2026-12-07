@@ -21,7 +21,7 @@ type Mode = 'guest' | 'signin';
 type Progress = 'register' | 'login' | 'checkout' | null;
 
 const FORM_ID = 'checkout-form';
-const APP_URL: string = import.meta.env.VITE_APP_URL ?? 'http://localhost:4200';
+const APP_URL: string = (import.meta.env.VITE_APP_URL || 'http://localhost:4200').replace(/\/+$/, '');
 
 export default function CheckoutFlow() {
   const { t, i18n } = useTranslation();
@@ -317,8 +317,12 @@ export default function CheckoutFlow() {
             className="w-full min-h-[44px]"
             disabled={busy}
             onClick={() => {
+              if (mode === 'guest') {
+                window.location.href = `${APP_URL}/auth/login`;
+                return;
+              }
               resetFeedback();
-              setMode(mode === 'guest' ? 'signin' : 'guest');
+              setMode('guest');
             }}
           >
             {mode === 'guest' ? t('checkout.guest.haveAccount') : t('checkout.signin.noAccount')}
