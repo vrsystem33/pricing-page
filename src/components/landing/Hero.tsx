@@ -1,10 +1,25 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Play, ArrowRight, Building2, TrendingUp, Headphones } from 'lucide-react';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
+
+const DEMO_URL: string = (import.meta.env.VITE_DEMO_URL ?? '').trim();
 
 export default function Hero() {
   const { t } = useTranslation();
+
+  const startTrial = () => {
+    document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const watchDemo = () => {
+    if (DEMO_URL) {
+      window.open(DEMO_URL, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    toast(t('hero.demoComingSoon'));
+  };
 
   const stats = [
     { icon: Building2, value: t('hero.stats.companies'), label: t('hero.stats.companiesLabel') },
@@ -63,11 +78,11 @@ export default function Hero() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
           >
-            <Button variant="hero" size="xl" className="group">
+            <Button type="button" variant="hero" size="xl" className="group" onClick={startTrial}>
               {t('hero.cta')}
               <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
             </Button>
-            <Button variant="heroOutline" size="xl" className="group">
+            <Button type="button" variant="heroOutline" size="xl" className="group" onClick={watchDemo}>
               <Play className="w-5 h-5" />
               {t('hero.ctaSecondary')}
             </Button>

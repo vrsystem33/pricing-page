@@ -1,8 +1,9 @@
+import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { publicApi } from '@/lib/api/endpoints';
 import type { BillingInterval, PublicPlanDto, PublicPlansResponseDto } from '@/lib/api/types';
-import { DEFAULT_COUNTRY, resolveCountry, toIntlLocale } from '@/lib/country';
+import { DEFAULT_COUNTRY, detectCountry, toIntlLocale } from '@/lib/country';
 import { toNumber } from '@/lib/format';
 
 export interface PlanPriceView {
@@ -63,23 +64,26 @@ function toView(dto: PublicPlanDto): PlanView {
   };
 }
 
-async function loadPlans(country: string, signal?: AbortSignal): Promise<PublicPlansResponseDto> {
+async function loadPlans(country: string | null, signal?: AbortSignal): Promise<PublicPlansResponseDto> {
   const result = await publicApi.getPlans(country, signal);
-  if (result.plans.length === 0 && country !== DEFAULT_COUNTRY) {
+  if (result.plans.length === 0 && result.country !== DEFAULT_COUNTRY) {
     return publicApi.getPlans(DEFAULT_COUNTRY, signal);
   }
   return result;
 }
 
-/** Loads plans for the country derived from URL / language / browser; refetches on language change. */
+/**
+ * Loads plans for the visitor's country (URL override, then time zone, then the API's geo
+ * resolution). The UI language only drives number formatting, never the catalog region.
+ */
 export function usePlans() {
   const { i18n } = useTranslation();
   const language = i18n.resolvedLanguage ?? i18n.language;
-  const requestedCountry = resolveCountry(language);
+  const requestedCountry = useMemo(() => detectCountry(), []);
   const locale = toIntlLocale(language);
 
   return useQuery({
-    queryKey: ['public-plans', requestedCountry],
+    queryKey: ['public-plans', requestedCountry ?? 'auto'],
     queryFn: ({ signal }) => loadPlans(requestedCountry, signal),
     staleTime: 5 * 60 * 1000,
     retry: 1,

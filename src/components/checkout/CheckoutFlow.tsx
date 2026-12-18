@@ -9,7 +9,7 @@ import { ApiError } from '@/lib/api/http';
 import type { BillingInterval, CheckoutResponseDto } from '@/lib/api/types';
 import { toApiLanguage } from '@/lib/country';
 import { formatCurrency, toNumber } from '@/lib/format';
-import { clearToken, getToken, setToken } from '@/lib/auth/session';
+import { clearToken, dashboardSwitchUrl, getToken, resetSession, setToken } from '@/lib/auth/session';
 import { cn } from '@/lib/utils';
 import { useCheckoutContext } from './CheckoutContext';
 import CouponField, { type CouponStatus } from './CouponField';
@@ -135,7 +135,7 @@ export default function CheckoutFlow() {
   }
 
   function signOut() {
-    clearToken();
+    resetSession();
     setTokenState(null);
     queryClient.removeQueries({ queryKey: ['subscription-me'] });
     resetFeedback();
@@ -164,9 +164,17 @@ export default function CheckoutFlow() {
     }
   }
 
+  /** Forget the previous account (token, cached subscription) before a new session starts. */
+  function discardPreviousSession() {
+    resetSession();
+    setTokenState(null);
+    queryClient.removeQueries({ queryKey: ['subscription-me'] });
+  }
+
   async function loginAndStore(login: string, password: string): Promise<string> {
     setProgress('login');
     const tokens = await authApi.login({ login, password });
+    discardPreviousSession();
     setToken(tokens.access_token);
     setTokenState(tokens.access_token);
     return tokens.access_token;
@@ -174,6 +182,7 @@ export default function CheckoutFlow() {
 
   async function handleGuestSubmit(values: GuestFormValues) {
     resetFeedback();
+    discardPreviousSession();
     setProgress('register');
     try {
       await publicApi.register({
@@ -221,7 +230,8 @@ export default function CheckoutFlow() {
         <p className="text-muted-foreground">{t('checkout.success.message', { plan: plan.name })}</p>
         <div className="flex flex-col gap-3 pb-[env(safe-area-inset-bottom)]">
           <Button asChild variant="hero" size="lg" className="w-full">
-            <a href={APP_URL}>{t('checkout.success.dashboard')}</a>
+            {/* `switch=1` makes the dashboard drop any other account's session first. */}
+            <a href={dashboardSwitchUrl(APP_URL)}>{t('checkout.success.dashboard')}</a>
           </Button>
           <Button variant="outline" size="lg" className="w-full" onClick={closeCheckout}>
             {t('checkout.success.done')}

@@ -13,8 +13,9 @@ import type {
 } from './types';
 
 export const publicApi = {
-  getPlans: (country: string, signal?: AbortSignal) =>
-    request<PublicPlansResponseDto>('/public/plans', { query: { country }, signal }),
+  /** `country` null lets the API resolve it (CDN geo header, then its default). */
+  getPlans: (country: string | null, signal?: AbortSignal) =>
+    request<PublicPlansResponseDto>('/public/plans', { query: { country: country ?? undefined }, signal }),
 
   validateCoupon: (payload: ValidateCouponRequestDto, signal?: AbortSignal) =>
     request<ValidateCouponResponseDto>('/public/validate-coupon', {

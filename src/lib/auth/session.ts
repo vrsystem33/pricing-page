@@ -24,3 +24,24 @@ export function clearToken(): void {
     // ignore
   }
 }
+
+/**
+ * Dashboard session keys (NgRx hydration + TokenService). Only reachable when the
+ * dashboard shares this origin; cross-origin, the dashboard clears itself via `?switch=1`.
+ */
+const DASHBOARD_SESSION_KEYS = ['__store__', '__tokens__'];
+
+/** Drops every previous account session this origin can see before a new one is stored. */
+export function resetSession(): void {
+  clearToken();
+  try {
+    for (const key of DASHBOARD_SESSION_KEYS) window.localStorage.removeItem(key);
+  } catch {
+    // Storage unavailable: nothing persisted to clear.
+  }
+}
+
+/** Dashboard login URL that makes the dashboard discard any stale session first. */
+export function dashboardSwitchUrl(appUrl: string): string {
+  return `${appUrl}/auth/login?switch=1`;
+}
